@@ -322,6 +322,11 @@ export function createValley(canvas: HTMLCanvasElement, { reducedMotion }: Valle
     pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
   }
 
+  function resetPointer() {
+    pointer.x = 0;
+    pointer.y = 0;
+  }
+
   let raf = 0;
   let last = performance.now();
   const startedAt = last;
@@ -344,6 +349,8 @@ export function createValley(canvas: HTMLCanvasElement, { reducedMotion }: Valle
     renderOnce();
   } else {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', resetPointer);
+    window.addEventListener('blur', resetPointer);
     raf = requestAnimationFrame(loop);
   }
 
